@@ -1,0 +1,12 @@
+- The project uses a `ThreadPool` with 4 threads. The `SeederRunner` constructs 4 `DataSeederTask` instances — each creates 30 `Prescription` objects and calls
+ `PrescriptionService.saveAll(...)` which is annotated with `@Transactional` to persist the batch as one transaction.
+
+- `application.properties` enables H2 console at `/h2-console`. After running the app you can open `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:prescriptions`) and 
+inspect the `PRESCRIPTIONS` table.
+
+- The example uses `ExecutorService.invokeAll(...)` which waits until all tasks complete. Each task logs its progress. The total expected inserts = 4 * 30 = 120.
+
+- You can adapt the code for different batch sizes, more threads, or use Spring's `TaskExecutor` directly with `CompletableFuture.runAsync(...)` if you prefer non-blocking
+ submission.
+ 
+ create the files into a standard Maven project structure and run `mvn spring-boot:run`. and enum type for loan, finance and catalog
